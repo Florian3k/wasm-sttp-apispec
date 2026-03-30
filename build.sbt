@@ -11,7 +11,7 @@ val scalaJVMVersions = List(scala2_12, scala2_13, scala3)
 val scalaJSVersions = List(scala2_12, scala2_13, scala3)
 val scalaNativeVersions = List(scala2_13, scala3)
 
-val circeVersion = "0.14.14"
+val circeVersion = "0.14.15-17-64ed324-20260319T214619Z-SNAPSHOT"
 val circeYamlVersionCompat212 = "0.15.2"
 val circeYamlVersionLatest = "0.16.1"
 
