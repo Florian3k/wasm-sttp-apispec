@@ -11,9 +11,23 @@ val scalaJVMVersions = List(scala2_12, scala2_13, scala3)
 val scalaJSVersions = List(scala2_12, scala2_13, scala3)
 val scalaNativeVersions = List(scala2_13, scala3)
 
-val circeVersion = "0.14.15-17-64ed324-20260319T214619Z-SNAPSHOT"
+val circeVersion = "0.14.15-WASM-1"
 val circeYamlVersionCompat212 = "0.15.2"
 val circeYamlVersionLatest = "0.16.1"
+
+ThisBuild / version := "0.11.10-WASM-1"
+ThisBuild / isSnapshot := false
+ThisBuild / homepage := Some(url("https://github.com/Florian3k/wasm-sttp-apispec"))
+ThisBuild / scmInfo := Some(ScmInfo(
+  url("https://github.com/Florian3k/wasm-sttp-apispec"),
+  "scm:git:https://github.com/Florian3k/wasm-sttp-apispec.git"
+))
+ThisBuild / developers += Developer(
+  id = "Florian3k",
+  name = "Florian3k",
+  email = "mfornal@virtuslab.com",
+  url = url("https://github.com/Florian3k")
+)
 
 val scalaTestVersion = "3.2.19"
 val scalaCollectionCompatVersion = "2.11.0"
@@ -28,7 +42,7 @@ val scala3Settings = Seq(
 )
 
 val commonSettings = commonSmlBuildSettings ++ ossPublishSettings ++ Seq(
-  organization := "com.softwaremill.sttp.apispec",
+  organization := "io.github.florian3k.sttp.apispec",
   mimaPreviousArtifacts := Set.empty,
   versionScheme := Some("early-semver")
 ) ++ scala3Settings
@@ -99,8 +113,8 @@ lazy val circeTestUtils: ProjectMatrix = (projectMatrix in file("circe-testutils
     publish / skip := true,
     name := "circe-testutils",
     libraryDependencies ++= Seq(
-      "io.circe" %%% "circe-core" % circeVersion,
-      "io.circe" %%% "circe-parser" % circeVersion
+      "io.github.florian3k.circe" %%% "circe-core" % circeVersion,
+      "io.github.florian3k.circe" %%% "circe-parser" % circeVersion
     )
   )
   .jvmPlatform(
@@ -140,9 +154,9 @@ lazy val jsonSchemaCirce: ProjectMatrix = (projectMatrix in file("jsonschema-cir
   .settings(commonSettings)
   .settings(
     libraryDependencies ++= Seq(
-      "io.circe" %%% "circe-core" % circeVersion,
-      "io.circe" %%% "circe-parser" % circeVersion,
-      "io.circe" %%% "circe-generic" % circeVersion
+      "io.github.florian3k.circe" %%% "circe-core" % circeVersion,
+      "io.github.florian3k.circe" %%% "circe-parser" % circeVersion,
+      "io.github.florian3k.circe" %%% "circe-generic" % circeVersion
     ),
     name := "jsonschema-circe"
   )
